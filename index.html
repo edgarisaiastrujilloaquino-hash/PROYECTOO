@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NIMBUS WEATHERDATA</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#081c24,#123647,#214d5f);
+min-height:100vh;
+padding:20px;
+color:white;
+}
+
+.container{
+max-width:1400px;
+margin:auto;
+}
+
+/* LOGO */
+
+.logo-container{
+display:flex;
+flex-direction:column;
+align-items:center;
+margin-bottom:25px;
+}
+
+.logo-card{
+background:white;
+padding:15px;
+border-radius:30px;
+box-shadow:
+0 0 25px rgba(0,255,255,.25),
+0 10px 30px rgba(0,0,0,.35);
+}
+
+.logo{
+width:220px;
+height:auto;
+display:block;
+}
+
+.empresa{
+margin-top:15px;
+font-size:24px;
+font-weight:bold;
+letter-spacing:4px;
+color:#7dd3fc;
+text-shadow:0 0 15px rgba(125,211,252,.6);
+}
+
+/* TITULOS */
+
+h1{
+text-align:center;
+font-size:48px;
+margin-bottom:10px;
+}
+
+.subtitulo{
+text-align:center;
+font-size:18px;
+opacity:.8;
+margin-bottom:35px;
+}
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:22px;
+}
+
+/* TABLET */
+
+@media(max-width:1000px){
+
+.grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+/* CELULAR */
+
+@media(max-width:600px){
+
+.grid{
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+
+.card{
+padding:20px;
+border-radius:22px;
+}
+
+.icono{
+font-size:42px;
+}
+
+.titulo{
+font-size:16px;
+}
+
+.valor{
+font-size:24px;
+}
+
+h1{
+font-size:32px;
+}
+
+.subtitulo{
+font-size:15px;
+}
+
+.logo{
+width:160px;
+}
+
+.empresa{
+font-size:18px;
+}
+
+}
+
+/* CARDS */
+
+.card{
+background:rgba(255,255,255,0.10);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:28px;
+text-align:center;
+box-shadow:0 12px 30px rgba(0,0,0,.35);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.icono{
+font-size:60px;
+margin-bottom:12px;
+}
+
+.titulo{
+font-size:22px;
+margin-bottom:12px;
+}
+
+.valor{
+font-size:42px;
+font-weight:bold;
+}
+
+/* ESTADO */
+
+.estado{
+margin-top:30px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+}
+
+.footer{
+margin-top:25px;
+text-align:center;
+opacity:.8;
+font-size:15px;
+}
+
+.btn-ip{
+display:block;
+margin:0 auto 25px auto;
+padding:12px 22px;
+border:none;
+border-radius:15px;
+background:#38bdf8;
+color:white;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,.3);
+}
+
+.btn-ip:hover{
+transform:scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo-container">
+
+<div class="logo-card">
+<img src="logo.jpg" class="logo" alt="Nimbus WeatherData">
+</div>
+
+<div class="empresa">
+NIMBUS WEATHERDATA
+</div>
+
+</div>
+
+<h1>🌤 Estación Meteorológica</h1>
+
+<div class="subtitulo">
+Sistema Inteligente de Monitoreo Meteorológico
+</div>
+
+<button class="btn-ip" onclick="configurarIP()">
+⚙ Configurar IP ESP32
+</button>
+
+<div class="grid">
+
+<div class="card">
+<div class="icono">🌡️</div>
+<div class="titulo">Temperatura</div>
+<div class="valor" id="temp">-- °C</div>
+</div>
+
+<div class="card">
+<div class="icono">💧</div>
+<div class="titulo">Humedad</div>
+<div class="valor" id="hum">-- %</div>
+</div>
+
+<div class="card">
+<div class="icono">🌀</div>
+<div class="titulo">Presión</div>
+<div class="valor" id="presion">-- hPa</div>
+</div>
+
+<div class="card">
+<div class="icono">⛰️</div>
+<div class="titulo">Altitud</div>
+<div class="valor" id="altitud">-- m</div>
+</div>
+
+<div class="card">
+<div class="icono">🌧️</div>
+<div class="titulo">Sensor Lluvia</div>
+<div class="valor" id="lluvia">--</div>
+</div>
+
+<div class="card">
+<div class="icono">☔</div>
+<div class="titulo">Estado</div>
+<div class="valor" id="estadoLluvia">--</div>
+</div>
+
+<div class="card">
+<div class="icono">🕒</div>
+<div class="titulo">Hora</div>
+<div class="valor" id="hora">--:--:--</div>
+</div>
+
+<div class="card">
+<div class="icono">📅</div>
+<div class="titulo">Fecha</div>
+<div class="valor" id="fecha">--/--/----</div>
+</div>
+
+</div>
+
+<div class="estado" id="estado">
+🔄 Conectando al ESP32...
+</div>
+
+<div class="footer">
+© 2026 NIMBUS WEATHERDATA | ESP32 + BMP280 + DHT11 + MicroSD
+</div>
+
+</div>
+
+
+<script>
+
+let ESP32_IP =
+localStorage.getItem("esp32_ip") || "192.168.0.16";
+
+function configurarIP(){
+
+const nuevaIP = prompt(
+"Ingresa la IP del ESP32:",
+ESP32_IP
+);
+
+if(nuevaIP){
+
+ESP32_IP = nuevaIP;
+
+localStorage.setItem(
+"esp32_ip",
+nuevaIP
+);
+
+alert("IP guardada correctamente.\nNueva IP: " + ESP32_IP);
+
+cargarDatos();
+
+}
+
+}
+
+async function cargarDatos(){
+
+try{
+
+const respuesta =
+await fetch(`http://${ESP32_IP}/data`);
+
+if(!respuesta.ok){
+throw new Error("Error");
+}
+
+const datos = await respuesta.json();
+
+document.getElementById("temp").innerHTML =
+datos.temperatura + " °C";
+
+document.getElementById("hum").innerHTML =
+datos.humedad + " %";
+
+document.getElementById("presion").innerHTML =
+datos.presion + " hPa";
+
+document.getElementById("altitud").innerHTML =
+Number(datos.altitud).toFixed(1) + " m";
+
+document.getElementById("hora").innerHTML =
+datos.hora;
+
+document.getElementById("fecha").innerHTML =
+datos.fecha;
+
+document.getElementById("lluvia").innerHTML =
+datos.lluvia;
+
+if(datos.lluvia < 2000){
+
+document.getElementById("estadoLluvia").innerHTML =
+"🌧️ Lluvia";
+
+}else{
+
+document.getElementById("estadoLluvia").innerHTML =
+"☀️ Seco";
+
+}
+
+document.getElementById("estado").innerHTML =
+"🟢 Conectado a " + ESP32_IP;
+
+}catch(error){
+
+document.getElementById("estado").innerHTML =
+"🔴 Sin conexión con " + ESP32_IP;
+
+}
+
+}
+cargarDatos();
+setInterval(cargarDatos,2000);
+
+</script>
+
+
+</body>
+</html>
